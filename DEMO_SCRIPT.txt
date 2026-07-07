@@ -1,0 +1,43 @@
+[0:00 — HOOK]
+Hello everyone. As our parents and grandparents grow older, managing their daily medication routines and tracking their health vitals becomes both safety-critical and stressful. Today, I am excited to show you the Elderly Care Assistant—a secure and compassionate concierge that helps seniors live independently while keeping caregivers informed.
+
+(pause)
+
+[0:20 — WHAT IT IS]
+This agent belongs to the Concierge Agents track. It acts as an intelligent assistant for elderly users, utilizing Google’s Agent Development Kit to automate medication tracking and vital logs with medical safety overrides.
+
+(pause)
+
+[0:40 — SHOW THE BANNER]
+(show assets/cover_page_banner.png)
+As you can see on our cover banner, the Elderly Care Assistant is built on three core pillars: Compassionate care, Secure data handling, and Intelligent orchestration.
+
+(pause)
+
+[1:00 — ARCHITECTURE]
+(show assets/architecture_diagram.png)
+Let’s walk through the architecture diagram to see how it works. 
+First, the user’s query enters the Security Checkpoint node, which scrubs personal information, blocks prompt injections, and intercepts illegal medical requests.
+Next, safe queries are routed to our main Care Orchestrator agent.
+The orchestrator analyzes the query and delegates tasks to our two specialized sub-agents using AgentTools: the Medication Scheduler Agent and the Vitals Tracker Agent.
+Both sub-agents connect to a local database using our Model Context Protocol, or MCP, Server.
+Finally, if a medication schedule changes or an alert is raised, the workflow automatically routes to a Verification Node, which pauses the execution for a caregiver's manual approval.
+
+(pause)
+
+[2:00 — LIVE DEMO]
+(switch to playground at localhost:18081)
+Let’s see this in action with a live demonstration.
+First, we'll try to check the active schedules by typing: "What are the scheduled medications for today?" The orchestrator asks the Medication Scheduler, which queries our MCP server and lists the active doses.
+Next, let's try to add a new medication: "Please schedule 50mg of Lisinopril daily at 8:00 AM." Because scheduling changes are safety-critical, watch how the playground pauses and prompts the caregiver: "Caregiver Verification Required." I will reply "APPROVE" to verify the change, which is then safely logged.
+Finally, let's log a high vital: "Log a heart rate reading of 105 bpm." The Vitals Tracker agent saves it to the database via MCP and alerts us: "Warning: heart rate is elevated above 100 bpm."
+
+(pause)
+
+[3:00 — SECURITY & MCP]
+To make sure this is safe, our Security Checkpoint uses regex pattern scrubbing to protect Social Security Numbers and keyword filters to prevent prompt injection. Our custom MCP server manages the local care database securely using stdio communication.
+
+(pause)
+
+[3:30 — IMPACT / CLOSE]
+By automating care schedule coordination and vitals warning systems while keeping human caregivers in the loop, the Elderly Care Assistant provides safety and independent living for seniors, and peace of mind for families. Thank you!
